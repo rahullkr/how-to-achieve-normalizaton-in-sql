@@ -175,3 +175,21 @@ SELECT * FROM orders_3nf;
   split into 1NF item rows, 2NF order/item separation and 3NF lookup tables. The
   update, insert and delete anomalies described above are resolved for customer
   and restaurant names.
+
+  SELECT * FROM orders_3nf;SELECT
+    o.order_id,
+    c.customer_id,
+    c.customer_name,
+    r.restaurant_id,
+    r.restaurant_name,
+    oi.food_item,
+    oi.quantity,
+    oi.item_price
+FROM orders_3nf o
+JOIN customers_3nf c
+    ON o.customer_id = c.customer_id
+JOIN restaurants_3nf r
+    ON o.restaurant_id = r.restaurant_id
+JOIN order_items_2nf oi
+    ON o.order_id = oi.order_id
+ORDER BY o.order_id, oi.item_no;
